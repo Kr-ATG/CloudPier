@@ -3,6 +3,8 @@
 CloudPier 是一个为 Windows 11 打造的原生桌面工具：把**本机 HTTP 服务**与 **Cloudflare Tunnel** 放在同一个窗口里管理。
 
 > GitHub 仓库（private）：<https://github.com/Kr-ATG/CloudPier>
+>
+> 部署与验收报告：[docs/Cloudflare-Tunnel-配置与验收报告.md](docs/Cloudflare-Tunnel-配置与验收报告.md)
 
 - 纯 Rust + `egui` / `eframe`，使用原生 OpenGL / Win32 窗口。
 - 单文件 exe，无 WebView2、无 Chromium、无 Flutter 运行时。
