@@ -1,0 +1,6 @@
+/target
+/dist/*.pdb
+/dist/*.map
+/_tmp
+*.log
+.DS_Store
