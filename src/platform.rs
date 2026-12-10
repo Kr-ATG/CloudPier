@@ -14,10 +14,19 @@ use windows_sys::Win32::Globalization::{MultiByteToWideChar, CP_ACP};
 use windows_sys::Win32::Security::Cryptography::{
     CryptProtectData, CryptUnprotectData, CRYPTPROTECT_UI_FORBIDDEN, CRYPT_INTEGER_BLOB,
 };
+use windows_sys::Win32::System::Console::FreeConsole;
 use windows_sys::Win32::UI::Shell::{IsUserAnAdmin, ShellExecuteW};
 use windows_sys::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL;
 
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+
+/// 释放当前进程的控制台（关闭 Windows 为控制台子系统进程分配的黑窗口）。
+/// 发布版是 GUI 子系统，没有控制台，调用为空操作；调试版被「启动」项拉起时用它消除黑窗口。
+pub fn detach_console() {
+    unsafe {
+        FreeConsole();
+    }
+}
 
 #[derive(Debug, Clone)]
 pub struct CommandOutput {

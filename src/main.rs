@@ -56,6 +56,10 @@ fn main() -> eframe::Result {
     }
 
     let start_hidden = std::env::args().any(|arg| arg == "--autostart");
+    if start_hidden {
+        // 调试版是控制台子系统，由开机自启拉起时 Windows 会先分配一个黑色控制台窗口，立即释放。
+        platform::detach_console();
+    }
     let viewport = egui::ViewportBuilder::default()
         .with_title("CloudPier 云渡")
         .with_inner_size([1280.0, 820.0])
